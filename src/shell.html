@@ -1,0 +1,153 @@
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-chip hud-depth glass">
+    <span id="hud-depth">0 m</span>
+    <span id="hud-biome">Elysium</span>
+  </div>
+  <div class="hud-chip hud-mission glass">
+    <span class="hud-label">OBJETIVO</span>
+    <span id="hud-mission-title">—</span>
+    <span id="hud-mission-progress"></span>
+  </div>
+  <div class="hud-vitals glass">
+    <div class="vital"><span class="vital-label">ENERGIA</span><div class="bar"><div id="bar-energy" class="bar-fill energy"></div></div><span id="val-energy" class="vital-val"></span></div>
+    <div class="vital"><span class="vital-label">O₂</span><div class="bar"><div id="bar-o2" class="bar-fill o2"></div></div><span id="val-o2" class="vital-val"></span></div>
+    <div class="vital"><span class="vital-label">CASCO</span><div class="bar"><div id="bar-hull" class="bar-fill hull"></div></div><span id="val-hull" class="vital-val"></span></div>
+    <div class="vital pressure"><span class="vital-label">PRESSÃO</span><span id="val-pressure" class="vital-val wide">0 / 200 m</span></div>
+  </div>
+  <div class="hud-sonar glass">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 12 L19 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <div class="sonar-cd"><div id="sonar-cd-fill"></div></div>
+    <span class="key-hint">Q</span>
+  </div>
+  <div id="hud-hint" class="hud-hint glass hidden"></div>
+  <div id="hud-warning" class="hud-warning hidden">PRESSÃO ACIMA DO LIMITE</div>
+  <div id="notifications"></div>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="joy-zone"><div id="joy-base"><div id="joy-knob"></div></div></div>
+  <div id="touch-buttons">
+    <button class="tbtn small" data-action="pause" aria-label="Pausa"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="tbtn small" data-action="inventory" aria-label="Inventário"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16v12H4z M8 7V5h8v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button class="tbtn small" data-action="lights" aria-label="Faróis"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5h6l3 7H6z M12 12v7 M8 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="tbtn" data-action="sonar" aria-label="Sonar"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 12 L18 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <button class="tbtn" data-action="turbo" aria-label="Turbo"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M13 3 L6 13h5l-1 8 8-11h-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button class="tbtn big" data-action="interact" aria-label="Interagir"><span id="interact-label">E</span></button>
+  </div>
+</div>
+
+<div id="screen-title" class="screen">
+  <div class="title-inner">
+    <div class="studio">VISTANOLOGY INTERACTIVE</div>
+    <h1 class="title-logo">VISTA<span class="title-colon">:</span> ABYSS</h1>
+    <div class="title-tag">Beyond the surface.</div>
+    <div class="title-menu">
+      <button id="btn-new" class="btn primary">Novo jogo</button>
+      <button id="btn-continue" class="btn">Continuar</button>
+      <button id="btn-settings-title" class="btn ghost">Configurações</button>
+    </div>
+    <div class="title-foot">Exploração e sobrevivência · single-player offline</div>
+  </div>
+</div>
+
+<div id="screen-settings" class="screen hidden">
+  <div class="panel glass narrow">
+    <h2>Configurações</h2>
+    <div class="setting">
+      <span class="setting-label">Qualidade gráfica</span>
+      <div class="seg" id="seg-quality">
+        <button data-q="eco">ECO</button><button data-q="balanced">BALANCED</button><button data-q="cinematic">CINEMATIC</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Ambiência</span>
+      <input type="range" id="slider-music" min="0" max="100" value="70">
+    </div>
+    <div class="setting">
+      <span class="setting-label">Efeitos</span>
+      <input type="range" id="slider-sfx" min="0" max="100" value="80">
+    </div>
+    <div class="controls-ref">
+      <div><b>Mover</b> WASD / setas · joystick</div>
+      <div><b>Turbo</b> Shift · botão</div>
+      <div><b>Interagir / coletar</b> E</div>
+      <div><b>Sonar</b> Q · <b>Faróis</b> F</div>
+      <div><b>Inventário</b> I · <b>Pausa</b> Esc</div>
+    </div>
+    <button id="btn-settings-back" class="btn primary">Voltar</button>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <div class="panel glass narrow">
+    <h2>Pausa</h2>
+    <div class="pause-stats" id="pause-stats"></div>
+    <button id="btn-resume" class="btn primary">Continuar</button>
+    <button id="btn-settings-pause" class="btn">Configurações</button>
+    <button id="btn-quit" class="btn ghost">Salvar e sair para o menu</button>
+  </div>
+</div>
+
+<div id="screen-inventory" class="screen hidden">
+  <div class="panel glass">
+    <h2>Porão de carga</h2>
+    <div id="inv-capacity" class="inv-capacity"></div>
+    <div id="inv-grid" class="inv-grid"></div>
+    <button id="btn-inv-close" class="btn primary">Fechar</button>
+  </div>
+</div>
+
+<div id="screen-dock" class="screen hidden">
+  <div class="panel glass wide">
+    <div class="dock-head">
+      <h2>Estação VISTA-1</h2>
+      <div class="dock-status" id="dock-status"></div>
+    </div>
+    <div class="tabs" id="dock-tabs">
+      <button data-tab="station" class="active">Estação</button>
+      <button data-tab="craft">Fabricação</button>
+      <button data-tab="missions">Missões</button>
+      <button data-tab="journal">Diário</button>
+    </div>
+    <div class="tab-body" id="tab-station"></div>
+    <div class="tab-body hidden" id="tab-craft"></div>
+    <div class="tab-body hidden" id="tab-missions"></div>
+    <div class="tab-body hidden" id="tab-journal"></div>
+    <div class="dock-foot">
+      <button id="btn-save" class="btn ghost">Salvar</button>
+      <button id="btn-undock" class="btn primary">Desatracar</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-defeat" class="screen hidden">
+  <div class="panel glass narrow center">
+    <div class="defeat-mark"></div>
+    <h2>Sinal perdido</h2>
+    <p id="defeat-cause" class="muted"></p>
+    <p class="muted small">A estação recuperou o submarino. Parte da carga foi perdida.</p>
+    <button id="btn-respawn" class="btn primary">Retornar à estação</button>
+  </div>
+</div>
+
+<div id="screen-victory" class="screen hidden">
+  <div class="panel glass narrow center">
+    <div class="studio">VISTANOLOGY INTERACTIVE</div>
+    <h2 class="victory-title">A origem do sinal</h2>
+    <p id="victory-text" class="muted"></p>
+    <div id="victory-stats" class="victory-stats"></div>
+    <div class="title-tag">Beyond the surface.</div>
+    <button id="btn-freeplay" class="btn primary">Continuar explorando</button>
+    <button id="btn-victory-menu" class="btn ghost">Menu principal</button>
+  </div>
+</div>
+
+<div id="fatal" class="screen hidden">
+  <div class="panel glass narrow center">
+    <h2>Falha na inicialização</h2>
+    <p id="fatal-msg" class="muted small"></p>
+    <button class="btn primary" onclick="location.reload()">Recarregar</button>
+  </div>
+</div>
